@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kusina ni Abad - Billing System</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+
+  <header>
+    <h1>Kusina ni Abad</h1>
+    <p>FRESH • TASTY • DELICIOUS</p>
+
+    <nav aria-label="Main Navigation">
+      <button type="button" class="nav-btn active" data-target="home-section">Home</button>
+      <button type="button" class="nav-btn" data-target="menu-section">Menu</button>
+      <button type="button" class="nav-btn" data-target="about-section">About</button>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home-section" class="page-section active">
+    <p class="eyebrow">Welcome</p>
+    <h2>Home</h2>
+    <p>
+      Welcome to <strong>Kusina ni Abad</strong>. Enjoy comforting Filipino favorites cooked fresh
+      for dine-in guests and takeout orders.
+    </p>
+    <button type="button" class="btn" data-target="menu-section">Go to Menu &amp; Order</button>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu-section" class="page-section">
+    <p class="eyebrow">Order &amp; Billing</p>
+    <h2>Menu</h2>
+
+    <h3>1. Order Type</h3>
+    <p>Current Order Type: <strong id="order-type-display">Not selected</strong></p>
+    <button type="button" id="btn-dine-in">Dine-In</button>
+    <button type="button" id="btn-takeout">Takeout</button>
+
+    <h3>2. Order Menu</h3>
+    <label for="food-select">Select Item:</label>
+    <select id="food-select">
+      <option value="0">-- Choose a dish --</option>
+      <option value="120">Adobo Rice Bowl (120.00)</option>
+      <option value="150">Sinigang Plate (150.00)</option>
+      <option value="95">Pancit Canton (95.00)</option>
+      <option value="180">Crispy Sisig (180.00)</option>
+      <option value="45">Iced Tea (45.00)</option>
+    </select>
+
+    <label for="qty-input">Quantity:</label>
+    <input type="number" id="qty-input" value="1" min="1">
+    <button type="button" id="btn-add-item">Add to Order</button>
+    <p id="menu-message" aria-live="polite"></p>
+
+    <h3>3. Bill Summary</h3>
+    <p>Subtotal: <span id="subtotal-display">0.00</span></p>
+    <p>Discount (10%): <span id="discount-display">0.00</span></p>
+    <p>Tax (12%): <span id="tax-display">0.00</span></p>
+    <p><strong>Final Total: <span id="total-display">0.00</span></strong></p>
+    <button type="button" id="btn-refresh-summary">Refresh Summary</button>
+
+    <h3>4. Checkout &amp; Receipt</h3>
+    <label for="cash-input">Cash Paid:</label>
+    <input type="number" id="cash-input" min="0" step="0.01" placeholder="Enter cash amount">
+    <button type="button" id="btn-checkout">Pay &amp; Print Receipt</button>
+    <p id="checkout-message" aria-live="polite"></p>
+    <pre id="receipt-output"></pre>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about-section" class="page-section">
+    <p class="eyebrow">Our Story</p>
+    <h2>About</h2>
+    <p>
+      <strong>Kusina ni Abad</strong> brings together everyday Filipino comfort dishes—from savory
+      Adobo Rice Bowls and sour Sinigang Plates to Crispy Sisig and Pancit Canton—with fast,
+      clear billing for both dine-in and takeout.
+    </p>
+  </section>
+
+  <script src="js.js"></script>
+</body>
+</html>
