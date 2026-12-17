@@ -21,16 +21,37 @@ header {
   text-align: center;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.header-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.header-title {
+  text-align: left;
+}
+
 header h1 {
   color: #ffffff;
   margin-bottom: 4px;
+  line-height: 1.1;
 }
 
 header p {
   font-size: 0.85rem;
   letter-spacing: 1px;
   color: #fde68a;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 nav {
@@ -127,6 +148,59 @@ h3 {
 
 p {
   margin-bottom: 12px;
+}
+
+/* Menu Cards & Images */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.menu-card {
+  border: 1px solid #ead9c6;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fffdfa;
+  box-shadow: 0 2px 6px rgba(44, 30, 22, 0.05);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  border-color: #b45309;
+}
+
+.menu-card.selected {
+  border-color: #991b1b;
+  box-shadow: 0 0 0 2px rgba(153, 27, 27, 0.25);
+}
+
+.menu-thumb {
+  display: block;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  background-color: #f3e8dc;
+}
+
+.menu-card-body {
+  padding: 10px 12px;
+}
+
+.menu-card-body h4 {
+  font-size: 0.98rem;
+  color: #2c1e16;
+  margin-bottom: 2px;
+}
+
+.menu-price {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #9a3412;
 }
 
 /* Action Buttons & Inputs */
