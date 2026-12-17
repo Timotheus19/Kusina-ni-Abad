@@ -35,6 +35,18 @@ function setOrderType(type) {
   setText("menu-message", "");
 }
 
+function syncSelectedCard() {
+  const foodSelect = document.getElementById("food-select");
+  const selectedPrice = foodSelect ? foodSelect.value : "0";
+
+  document.querySelectorAll(".menu-card").forEach((card) => {
+    card.classList.toggle(
+      "selected",
+      card.dataset.price === selectedPrice && selectedPrice !== "0"
+    );
+  });
+}
+
 function computeDiscount(currentSubtotal) {
   if (currentSubtotal >= 1000) {
     return currentSubtotal * 0.10;
@@ -134,6 +146,7 @@ function checkoutOrder() {
   if (cashInput) cashInput.value = "";
   const foodSelect = document.getElementById("food-select");
   if (foodSelect) foodSelect.value = "0";
+  syncSelectedCard();
   setText("order-type-display", "Not selected");
   updateSummaryDisplay();
 }
@@ -142,6 +155,21 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-target]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       showSection(trigger.dataset.target);
+    });
+  });
+
+  const foodSelect = document.getElementById("food-select");
+  if (foodSelect) {
+    foodSelect.addEventListener("change", syncSelectedCard);
+  }
+
+  document.querySelectorAll(".menu-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      if (foodSelect && card.dataset.price) {
+        foodSelect.value = card.dataset.price;
+        syncSelectedCard();
+        setText("menu-message", "");
+      }
     });
   });
 
